@@ -14,9 +14,9 @@ function ProductDetailPage({ onAdd }) {
 
 function ProductDetails({ slug, onAdd }) {
   const { data: product, loading, error, retry } = useApiData(
-    `http://localhost:4000/api/products/${encodeURIComponent(slug)}`,
+    `/api/products/${encodeURIComponent(slug)}`,
   );
-  const { data: allProducts } = useApiData('http://localhost:4000/api/products');
+  const { data: allProducts } = useApiData('/api/products');
   // Recommendations are optional: their failure must not hide the main product.
   const similarProducts = Array.isArray(allProducts)
     ? allProducts.filter(p => p.slug !== slug).slice(0, 3)

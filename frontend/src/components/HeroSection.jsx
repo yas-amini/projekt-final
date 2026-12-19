@@ -30,7 +30,7 @@ function HeroSection({ onReady }) {
   useEffect(() => {
     const fetchHeroItem = async () => {
       try {
-        const response = await fetch("http://localhost:4000/api/hero-items");
+        const response = await fetch("/api/hero-items");
 
         // If backend returns error
         if (!response.ok) {

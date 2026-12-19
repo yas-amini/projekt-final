@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import useCart from "./useCart";
+import useApiData from "./useApiData";
 import CartDrawer from "./components/CartDrawer";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 // Routes → Container for all route paths
@@ -22,6 +23,9 @@ function App() {
   // Hook → Gets current URL
   const location = useLocation();
   const cart = useCart();
+  const { data: config, loading: configLoading, error: configError, retry: retryConfig } = useApiData("/api/config");
+  // Fail closed: admin is available only after the server explicitly allows it.
+  const adminEnabled = config?.publicDemo === false;
   const drawer = useRef(null);
 
   function openCart() {
@@ -39,7 +43,8 @@ function App() {
 
   // Check if user is on an admin page
   // Used to hide header/footer for admin layout
-  const isAdminPage = location.pathname.startsWith("/admin");
+  const isAdminPath = location.pathname === "/admin" || location.pathname.startsWith("/admin/");
+  const isAdminPage = adminEnabled && isAdminPath;
 
   // ===============================
   // 🔁 COMPONENT RENDER FLOW
@@ -62,7 +67,16 @@ function App() {
               - Matches URL
               - Renders correct page component
           */}
-          <Routes>
+          {isAdminPath && (configLoading || configError) ? (
+            <main>
+              {configLoading ? <p role="status">Laddar...</p> : (
+                <>
+                  <p role="alert">Kunde inte hämta butikens inställningar.</p>
+                  <button type="button" onClick={retryConfig}>Försök igen</button>
+                </>
+              )}
+            </main>
+          ) : <Routes>
             {/* Home page */}
             <Route path="/" element={<Home />} />
 
@@ -75,12 +89,12 @@ function App() {
             <Route path="/search" element={<SearchResultsPage />} />
 
             {/* Admin pages */}
-            <Route path="/admin/products" element={<AdminProductListPage />} />
+            {adminEnabled && <Route path="/admin/products" element={<AdminProductListPage />} />}
 
-            <Route
+            {adminEnabled && <Route
               path="/admin/products/new"
               element={<AdminNewProductPage />}
-            />
+            />}
             <Route path="*" element={
               <main>
                 <h1>Sidan hittades inte</h1>
@@ -88,7 +102,7 @@ function App() {
                 <Link to="/">Till startsidan</Link>
               </main>
             } />
-          </Routes>
+          </Routes>}
       </div>
 
       {/* Hide these for admin pages */}

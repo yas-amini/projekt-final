@@ -13,7 +13,7 @@ function SearchResultsPage() {
 
 function SearchResults({ searchTerm }) {
   const { data, loading, error, retry } = useApiData(searchTerm
-    ? `http://localhost:4000/api/search?q=${encodeURIComponent(searchTerm)}`
+    ? `/api/search?q=${encodeURIComponent(searchTerm)}`
     : null);
   const products = Array.isArray(data) ? data : [];
   const failed = error || (searchTerm && !loading && !Array.isArray(data));

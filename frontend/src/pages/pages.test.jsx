@@ -151,7 +151,33 @@ describe('product details', () => {
 });
 
 it('provides a fallback page for unknown URLs', () => {
+  fetch.mockResolvedValue(response({ publicDemo: true }));
   render(<MemoryRouter initialEntries={['/unknown']}><App /></MemoryRouter>);
   expect(screen.getByRole('heading', { name: 'Sidan hittades inte' })).toBeTruthy();
   expect(screen.getByRole('link', { name: 'Till startsidan' }).getAttribute('href')).toBe('/');
+});
+
+it.each(['/admin/products', '/admin/products/new'])(
+  'does not mount an admin page in public mode: %s', async path => {
+    fetch.mockResolvedValue(response({ publicDemo: true }));
+    render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+    expect(await screen.findByRole('heading', { name: 'Sidan hittades inte' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Administration' })).toBeNull();
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/api/config']);
+  },
+);
+
+it('preserves local admin functionality', async () => {
+  fetch.mockImplementation(async url => response(url === '/api/config'
+    ? { publicDemo: false } : [product]));
+  render(<MemoryRouter initialEntries={['/admin/products']}><App /></MemoryRouter>);
+  expect(await screen.findByRole('heading', { name: 'Administration' })).toBeTruthy();
+  expect(await screen.findByText(product.name)).toBeTruthy();
+});
+
+it('fails closed when the server mode cannot be loaded', async () => {
+  fetch.mockRejectedValue(new TypeError('Failed to fetch'));
+  render(<MemoryRouter initialEntries={['/admin/products/new']}><App /></MemoryRouter>);
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: 'Administration' })).toBeNull();
 });

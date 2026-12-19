@@ -16,7 +16,7 @@ function Home() {
   // - setProducts = function to update data
   // - [] = initial value (empty array)
   // -> Updates trigger re-render
-  const { data, loading, error, retry } = useApiData("http://localhost:4000/api/products");
+  const { data, loading, error, retry } = useApiData("/api/products");
   const products = Array.isArray(data) ? data : [];
   const failed = error || (!loading && !Array.isArray(data));
   const [heroReady, setHeroReady] = useState(false);

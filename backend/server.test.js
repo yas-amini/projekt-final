@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 
 // Set before importing the application so no test touches the demo database.
 process.env.DB_PATH = ":memory:";
+process.env.NODE_ENV = "test";
+process.env.PUBLIC_DEMO = "false";
 const app = require("./server");
 const db = require("./db");
 let server;

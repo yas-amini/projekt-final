@@ -1,44 +1,8 @@
-// db.js - Initializes products and hero items
-
-// SQLite database library
+// Fictional collection seeds shared by local development and the public demo.
 const Database = require("better-sqlite3");
-// Helps create safe file paths
 const path = require("path");
+const { getConfig } = require("./config");
 
-// Create or open the SQLite database file
-const db = new Database(process.env.DB_PATH || path.join(__dirname, "freaky_fashion.db"));
-
-// Create the products table if it doesn't exist
-db.exec(`
-  CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    slug TEXT UNIQUE NOT NULL,
-    description TEXT,
-    image TEXT,
-    brand TEXT,
-    sku TEXT UNIQUE,
-    price INTEGER NOT NULL
-  )
-`);
-
-// Seed the hero independently of the product count.
-db.exec(`
-  CREATE TABLE IF NOT EXISTS hero_items (
-    id INTEGER PRIMARY KEY,
-    image_url TEXT NOT NULL,
-    cta_text TEXT NOT NULL
-  );
-
-  WITH headlines(text) AS (
-    VALUES ('Ton i ton'), ('Mjuka kontraster'), ('Lager på lager'), ('Sand och sten')
-  )
-  INSERT INTO hero_items (image_url, cta_text)
-  SELECT '/images/ton-i-ton.webp', text FROM headlines
-  WHERE NOT EXISTS (SELECT 1 FROM hero_items);
-`);
-
-// Sample products used to seed the database
 const products = [
   {
     "name": "Kritstrecksrandig kavaj",
@@ -114,33 +78,56 @@ const products = [
   }
 ];
 
-// Check how many products already exist in the database
-const existingCount = db
-  .prepare("SELECT COUNT(*) as count FROM products")
-  .get();
+function createDatabase({
+  publicDemo = getConfig().publicDemo,
+  filename = process.env.DB_PATH || path.join(__dirname, "freaky_fashion.db"),
+} = {}) {
+  // Public demos never open an existing database or use DB_PATH.
+  const db = new Database(publicDemo ? ":memory:" : filename);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      slug TEXT UNIQUE NOT NULL,
+      description TEXT,
+      image TEXT,
+      brand TEXT,
+      sku TEXT UNIQUE,
+      price INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS hero_items (
+      id INTEGER PRIMARY KEY,
+      image_url TEXT NOT NULL,
+      cta_text TEXT NOT NULL
+    );
 
-// Only seed database if it is empty
-if (existingCount.count === 0) {
-  // Insert products into database
-  const insertProduct = db.prepare(`
-    INSERT INTO products (name, slug, description, image, brand, sku, price)
-    VALUES (@name, @slug, @description, @image, @brand, @sku, @price)
+    WITH headlines(text) AS (
+      VALUES ('Ton i ton'), ('Mjuka kontraster'), ('Lager på lager'), ('Sand och sten')
+    )
+    INSERT INTO hero_items (image_url, cta_text)
+    SELECT '/images/ton-i-ton.webp', text FROM headlines
+    WHERE NOT EXISTS (SELECT 1 FROM hero_items);
   `);
 
-  // Group all product inserts into one transaction so they are faster and all succeed or fail together
-  const insertMany = db.transaction((products) => {
-    for (const product of products) {
-      insertProduct.run(product);
-    }
-  });
+  const existingCount = db.prepare("SELECT COUNT(*) AS count FROM products").get().count;
+  if (existingCount === 0) {
+    const insertProduct = db.prepare(`
+      INSERT INTO products (name, slug, description, image, brand, sku, price)
+      VALUES (@name, @slug, @description, @image, @brand, @sku, @price)
+    `);
+    db.transaction(() => {
+      for (const product of products) insertProduct.run(product);
+    })();
+    console.log("✅ Database seeded with " + products.length + " products!");
+  } else {
+    console.log("ℹ️ Database already has " + existingCount + " products");
+  }
 
-  // Insert sample products
-  insertMany(products);
-  console.log("✅ Database seeded with " + products.length + " products!");
-} else {
-  // Skip seeding if products already exist
-  console.log("ℹ️ Database already has " + existingCount.count + " products");
+  // Defense in depth: an accidentally added write handler cannot mutate it.
+  if (publicDemo) db.pragma("query_only = ON");
+  return db;
 }
 
-// Export the database so other files can use it
+const db = createDatabase();
 module.exports = db;
+module.exports.createDatabase = createDatabase;
