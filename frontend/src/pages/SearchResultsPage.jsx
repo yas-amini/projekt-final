@@ -5,39 +5,41 @@ import './Home.css'; // Reusing Home.css for the grid
 import './SearchResultsPage.css'; // Specific styles for this page
 
 function SearchResultsPage() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
   const location = useLocation();
+  const searchTerm = new URLSearchParams(location.search).get('q') || '';
+
+  return <SearchResults key={searchTerm} searchTerm={searchTerm} />;
+}
+
+function SearchResults({ searchTerm }) {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(Boolean(searchTerm));
 
   useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    const query = queryParams.get('q') || '';
-    setSearchTerm(query);
+    if (!searchTerm) return;
 
-    if (query) {
-      setLoading(true);
-      fetch(`http://localhost:4000/api/search?q=${encodeURIComponent(query)}`)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then(data => {
-          setProducts(data);
-          setLoading(false);
-        })
-        .catch(error => {
-          console.error('Error fetching search results:', error);
-          setProducts([]); // Clear products on error
-          setLoading(false);
-        });
-    } else {
-      setProducts([]); // Clear products if no search term
-      setLoading(false);
-    }
-  }, [location.search]); // Re-run effect when the URL search params change
+    const controller = new AbortController();
+    fetch(`http://localhost:4000/api/search?q=${encodeURIComponent(searchTerm)}`, {
+      signal: controller.signal,
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch(error => {
+        if (controller.signal.aborted) return;
+        console.error('Error fetching search results:', error);
+        setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [searchTerm]);
 
   return (
     <main className="search-results-page">
