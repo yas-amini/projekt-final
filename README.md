@@ -43,7 +43,7 @@ Open [http://localhost:3000](http://localhost:3000). On subsequent runs, skip bo
 | --- | --- |
 | `/` | Homepage |
 | `/search?q=jeans` | Search results for “jeans” |
-| `/products/:slug` | Product details, for example `/products/svart-tshirt` |
+| `/products/:slug` | Product details, for example `/products/raka-jeans` |
 | `/admin/products` | Admin product list |
 | `/admin/products/new` | New product form |
 

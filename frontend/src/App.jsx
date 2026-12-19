@@ -1,6 +1,7 @@
 // App.jsx - Root component of the app
 // Controls layout + routing + page structure
 
+import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 // Routes → Container for all route paths
 // Route → Maps URL path to a component
@@ -9,7 +10,6 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import BenefitsSection from "./components/BenefitsSection";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import SearchResultsPage from "./pages/SearchResultsPage";
 import AdminProductListPage from "./pages/admin/AdminProductListPage";
@@ -19,6 +19,10 @@ import "./App.css";
 function App() {
   // Hook → Gets current URL
   const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location]);
 
   // Check if user is on an admin page
   // Used to hide header/footer for admin layout
@@ -40,7 +44,6 @@ function App() {
 
       {/* Main content container */}
       <div className="content-area">
-        <main>
           {/* Routing system
               - Matches URL
               - Renders correct page component
@@ -65,11 +68,9 @@ function App() {
               element={<AdminNewProductPage />}
             />
           </Routes>
-        </main>
       </div>
 
       {/* Hide these for admin pages */}
-      {!isAdminPage && <BenefitsSection />}
       {!isAdminPage && <Footer />}
     </div>
   );

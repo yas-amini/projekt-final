@@ -28,7 +28,7 @@ function Header() {
             placeholder="Sök produkt"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            onKeyPress={handleSearch}
+            onKeyDown={handleSearch}
           />
         </div>
       </div>

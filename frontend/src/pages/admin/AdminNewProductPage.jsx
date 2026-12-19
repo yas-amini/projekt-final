@@ -28,7 +28,7 @@ function AdminNewProductPage() {
     // Basic validation
     for (const key in formData) {
       if (!formData[key]) {
-        setError(`Fältet "${key}" får inte vara tomt.`);
+        setError("Fyll i alla fält.");
         return;
       }
     }
@@ -50,14 +50,14 @@ function AdminNewProductPage() {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+        throw new Error(errorData.error || "Kunde inte spara produkten.");
       }
       
       // On successful submission, redirect to the product list
       navigate('/admin/products');
 
     } catch (e) {
-      setError(e.message);
+      setError(e instanceof TypeError ? "Kunde inte nå servern." : e.message);
       console.error('Failed to create product:', e);
     } finally {
       setSubmitting(false);

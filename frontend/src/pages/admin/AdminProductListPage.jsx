@@ -18,7 +18,7 @@ function AdminProductListPage() {
         const data = await response.json();
         setProducts(data);
       } catch (e) {
-        setError(e.message);
+        setError("Kunde inte hämta produkterna.");
         console.error("Error fetching products:", e);
       } finally {
         setLoading(false);

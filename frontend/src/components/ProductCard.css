@@ -16,6 +16,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
 }
 
 .product-info {
@@ -30,14 +31,10 @@
 }
 
 .product-name {
+  hyphens: auto;
   font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
-}
-
-.product-brand {
-  color: var(--muted);
-  font-size: 0.8125rem;
 }
 
 .product-price {
@@ -45,16 +42,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 600px) {
-  .product-info {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: 0.5rem;
-  }
+.product-info .product-price {
+  color: var(--muted);
+}
 
-  .product-info .product-price {
-    grid-area: 1 / 2;
-  }
+.product-card:is(:hover, :focus-visible) .product-name {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

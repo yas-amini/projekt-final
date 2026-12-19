@@ -2,10 +2,8 @@
 .similar-products-section h2,
 .search-info h1 {
   margin: 0 0 clamp(1.25rem, 2vw, 2rem);
-  font-size: clamp(1.375rem, 2.2vw, 2rem);
-  font-weight: 500;
+  font: 400 clamp(1.875rem, 3.2vw, 3.4rem)/1.12 var(--display);
   letter-spacing: -0.04em;
-  line-height: 1.2;
 }
 
 .products-grid {
@@ -22,4 +20,20 @@
   .products-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.collection-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#kollektionen {
+  scroll-margin-top: 1.5rem;
+}
+
+.collection-heading span {
+  color: var(--muted);
+  white-space: nowrap;
 }

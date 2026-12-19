@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import { formatPrice } from '../formatPrice';
 import './ProductDetailPage.css'; // Dedicated CSS for this page
 
 function ProductDetailPage() {
@@ -38,7 +39,7 @@ function ProductDetailPage() {
         setSimilarProducts(filteredSimilar);
 
       } catch (e) {
-        setError(e.message);
+        setError("Kunde inte hämta produkten.");
         console.error('Error fetching product details:', e);
       } finally {
         setLoading(false);
@@ -62,7 +63,13 @@ function ProductDetailPage() {
 
   return (
     <main className="product-detail-page">
-      {/* Main Product Section */}
+      <nav className="breadcrumbs" aria-label="Brödsmulor">
+        <Link to="/">Start</Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/#kollektionen">Kollektionen</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
       <section className="product-main-details">
         <div className="product-image-container">
           <img src={product.image} alt={product.name} className="product-detail-image" />
@@ -70,16 +77,22 @@ function ProductDetailPage() {
         
         <div className="product-info-panel">
           <h1>{product.name}</h1>
-          <p className="product-brand">Märke: {product.brand}</p>
+          <p className="product-price">{formatPrice(product.price)}</p>
           <p className="product-description">{product.description}</p>
-          <div className="product-price">{product.price} SEK</div>
+          <dl className="product-attributes">
+            {product.brand && <><dt>Märke</dt><dd>{product.brand}</dd></>}
+            {product.sku && <><dt>Artikelnummer</dt><dd>{product.sku}</dd></>}
+          </dl>
+          <Link className="collection-return" to="/#kollektionen">
+            <span aria-hidden="true">←</span> Tillbaka till kollektionen
+          </Link>
         </div>
       </section>
 
       {/* Similar Products Section */}
       {similarProducts.length > 0 && (
         <section className="similar-products-section">
-          <h2>Liknande produkter</h2>
+          <h2>Fler plagg</h2>
           <div className="products-grid">
             {similarProducts.map(p => (
               <ProductCard key={p.id} product={p} />

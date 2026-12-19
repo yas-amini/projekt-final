@@ -1,18 +1,25 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Database (we'll regenerate this)
 *.db
-backend/freaky_fashion.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
 
 # Build outputs
-frontend/dist/
-frontend/build/
+dist/
+build/
 
 # Environment variables
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
 
 # IDE files
 .vscode/

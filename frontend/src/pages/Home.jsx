@@ -1,12 +1,12 @@
 // Home.jsx - Home page
 
-import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 // useState → React Hook (stores changing data + triggers re-render)
 // useEffect → React Hook (runs code after render / on updates)
 
 import ProductCard from "../components/ProductCard";
 import HeroSection from "../components/HeroSection";
-import BenefitsSection from "../components/BenefitsSection";
 import "./Home.css";
 
 function Home() {
@@ -16,6 +16,16 @@ function Home() {
   // - [] = initial value (empty array)
   // -> Updates trigger re-render
   const [products, setProducts] = useState([]);
+  const [heroReady, setHeroReady] = useState(false);
+  const heading = useRef(null);
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === "#kollektionen" && heroReady && products.length) {
+      heading.current.focus({ preventScroll: true });
+      heading.current.scrollIntoView();
+    }
+  }, [hash, heroReady, products.length]);
 
   // useEffect Hook:
   // - Runs after component renders
@@ -32,10 +42,13 @@ function Home() {
     // JSX = UI returned to the screen
     <main className="home">
       {/* Reusable component */}
-      <HeroSection />
+      <HeroSection onReady={setHeroReady} />
 
       <section className="products-section">
-        <h2>Populära produkter</h2>
+        <div className="collection-heading">
+          <h2 id="kollektionen" tabIndex={-1} ref={heading}>Kollektionen</h2>
+          <span>{Math.min(products.length, 8)} plagg</span>
+        </div>
 
         <div className="products-grid">
           {/* 

@@ -1,11 +1,11 @@
-// Footer.jsx - The footer for Freaky Fashion
-import "./Footer.css"; // Import the new CSS file
+import "./Footer.css";
 
 function Footer() {
   return (
     <footer className="footer">
       <div className="footer-bottom">
         <p>© Wearhaus</p>
+        <span>Kollektion 01</span>
       </div>
     </footer>
   );

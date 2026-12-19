@@ -7,7 +7,7 @@ import React, { useState, useEffect } from "react";
 
 import "./HeroSection.css";
 
-function HeroSection() {
+function HeroSection({ onReady }) {
   // STATE HOOKS
   // selectedItem → stores the hero item to display
   const [selectedItem, setSelectedItem] = useState(null);
@@ -54,11 +54,12 @@ function HeroSection() {
       } finally {
         // Always runs → loading finished
         setLoading(false);
+        onReady(true);
       }
     };
 
     fetchHeroItem();
-  }, []);
+  }, [onReady]);
   // [] = run once after mount
   // No dependencies → does NOT re-run on updates
 
@@ -68,7 +69,7 @@ function HeroSection() {
 
   // If still loading → show loading UI
   if (loading) {
-    return <section className="hero-section loading">Loading...</section>;
+    return <section className="hero-section loading">Laddar…</section>;
   }
 
   // If error OR no item → render nothing
@@ -82,12 +83,15 @@ function HeroSection() {
       <div className="hero-content">
         {/* Image from selected hero item */}
         <div className="hero-image-container">
-          <img src={selectedItem.image_url} alt="Featured content" />
+          <img src={selectedItem.image_url} alt="Två modeller i ribbstickade plagg i brunt och benvitt" />
         </div>
 
         {/* Text/CTA from selected hero item */}
         <div className="hero-text-container">
+          <span className="edition">Kapselkollektion 01</span>
           <h1>{selectedItem.cta_text}</h1>
+          <p>Mjuka stickningar, skarp kavaj och tvättad denim. Åtta plagg att bära tillsammans.</p>
+          <a className="collection-button" href="#kollektionen">Upptäck kollektionen</a>
         </div>
       </div>
     </section>

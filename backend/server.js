@@ -13,7 +13,7 @@ app.use(express.json()); // Allow server to read JSON request bodies
 
 // Basic test route to verify server is running
 app.get("/", (req, res) => {
-  res.send("Freaky Fashion API is on!");
+  res.send("Wearhaus API är igång.");
 });
 
 // GET all products
@@ -72,14 +72,14 @@ app.listen(PORT, () => {
 app.post("/api/products", (req, res) => {
   const { name, description, image, brand, sku, price } = req.body ?? {};
 
-  for (const [field, value] of Object.entries({ name, description, image, brand, sku })) {
+  for (const value of Object.values({ name, description, image, brand, sku })) {
     if (typeof value !== "string" || !value.trim()) {
-      return res.status(400).json({ error: `${field} must be a non-empty string.` });
+      return res.status(400).json({ error: "Alla textfält måste fyllas i." });
     }
   }
 
   if (!Number.isSafeInteger(price) || price <= 0) {
-    return res.status(400).json({ error: "Price must be a positive whole number." });
+    return res.status(400).json({ error: "Priset måste vara ett positivt heltal." });
   }
 
   // Generate URL-friendly slug from product name
@@ -106,11 +106,11 @@ app.post("/api/products", (req, res) => {
     });
   } catch (error) {
     if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
-      const field = error.message.includes("products.sku") ? "SKU" : "product URL";
-      return res.status(409).json({ error: `A product with this ${field} already exists.` });
+      const field = error.message.includes("products.sku") ? "SKU" : "produktadress";
+      return res.status(409).json({ error: `Det finns redan en produkt med samma ${field}.` });
     }
 
     console.error("Could not create product:", error);
-    res.status(500).json({ error: "Could not create product." });
+    res.status(500).json({ error: "Kunde inte spara produkten." });
   }
 });

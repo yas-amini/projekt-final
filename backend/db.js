@@ -30,93 +30,88 @@ db.exec(`
     cta_text TEXT NOT NULL
   );
 
+  WITH headlines(text) AS (
+    VALUES ('Ton i ton'), ('Mjuka kontraster'), ('Lager på lager'), ('Sand och sten')
+  )
   INSERT INTO hero_items (image_url, cta_text)
-  SELECT 'https://iili.io/qBVg7Ia.jpg', 'Upptäck säsongens nyheter från Wearhaus'
+  SELECT '/images/ton-i-ton.webp', text FROM headlines
   WHERE NOT EXISTS (SELECT 1 FROM hero_items);
 `);
 
 // Sample products used to seed the database
 const products = [
   {
-    name: "Svart T-Shirt",
-    slug: "svart-tshirt",
-    description:
-      "En klassisk svart t-shirt i mjuk bomull. Perfekt för vardagsbruk eller som bas i din garderob. Tidlös design som passar alla tillfällen.",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
-    brand: "Lansen",
-    sku: "SVA123",
-    price: 199,
+    "name": "Kritstrecksrandig kavaj",
+    "slug": "kritstrecksrandig-kavaj",
+    "description": "En svart kavaj med smala kritstreck, markerade axlar och rak silhuett. Bär den öppen över en vit t-shirt till ljus denim.",
+    "image": "/images/kavaj.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-001",
+    "price": 1590
   },
   {
-    name: "Vit T-Shirt",
-    slug: "vit-tshirt",
-    description:
-      "En fräsch vit t-shirt i premiumkvalitet. Tillverkad av 100% ekologisk bomull för maximal komfort och hållbarhet.",
-    image: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400",
-    brand: "Lansen",
-    sku: "VIT123",
-    price: 199,
+    "name": "Vit skjorta",
+    "slug": "vit-skjorta",
+    "description": "Rymlig skjorta med klassisk krage, dold knäppning och lediga ärmar. Vik upp ärmsluten och stoppa in skjortan löst i midjan.",
+    "image": "/images/skjorta.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-002",
+    "price": 890
   },
   {
-    name: "Blå Hoodie",
-    slug: "bla-hoodie",
-    description:
-      "Mysig hoodie i marinblå nyans. Perfekt för svalare dagar. Luva med dragsko och stora fickor fram.",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",
-    brand: "Nordic Style",
-    sku: "BLA456",
-    price: 499,
+    "name": "Raka jeans",
+    "slug": "raka-jeans",
+    "description": "Mellanblå jeans med hög midja och raka ben. Den tvättade ytan ger en mjuk färgskiftning över låren.",
+    "image": "/images/jeans.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-003",
+    "price": 1090
   },
   {
-    name: "Svarta Jeans",
-    slug: "svarta-jeans",
-    description:
-      "Stilrena svarta jeans med slim fit. Stretchmaterial för bekväm passform hela dagen.",
-    image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400",
-    brand: "Denim Co",
-    sku: "JEA789",
-    price: 699,
+    "name": "Stickad polotröja",
+    "slug": "stickad-polotroja",
+    "description": "Kamelbrun tröja med hög, dubbelvikt krage och breda ribbstickade muddar. Den släta stickningen passar fint under en trenchcoat.",
+    "image": "/images/polo.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-004",
+    "price": 1190
   },
   {
-    name: "Grå Kappa",
-    slug: "gra-kappa",
-    description:
-      "Elegant grå kappa i ullblandning. Dubbelknäppt med klassisk silhuett. Perfekt för höst och vinter.",
-    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400",
-    brand: "Nordic Style",
-    sku: "KAP001",
-    price: 1499,
+    "name": "Beige trenchcoat",
+    "slug": "beige-trenchcoat",
+    "description": "En sandfärgad trenchcoat med generös vidd, vida slag och remmar vid ärmsluten. Knyt skärpet i ryggen för ett öppet fall.",
+    "image": "/images/trenchcoat.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-005",
+    "price": 2190
   },
   {
-    name: "Röd Klänning",
-    slug: "rod-klanning",
-    description:
-      "Vacker röd klänning med A-linje. Perfekt för fest eller speciella tillfällen. Dragkedja i ryggen.",
-    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
-    brand: "Elegance",
-    sku: "KLA002",
-    price: 899,
+    "name": "Svart polotopp",
+    "slug": "svart-polotopp",
+    "description": "Svart långärmad topp med smal passform och mjuk polokrage. Ett tunt lager under kavajen eller till byxor med hög midja.",
+    "image": "/images/svart-polo.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-006",
+    "price": 590
   },
   {
-    name: "Svart Skinnjacka",
-    slug: "svart-skinnjacka",
-    description:
-      "Klassisk svart skinnjacka i äkta läder. Tidlös design med dragkedja och fickor. En investering som håller i åratal.",
-    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
-    brand: "Leather Works",
-    sku: "SKI003",
-    price: 2499,
+    "name": "Kort stickad tröja",
+    "slug": "kort-stickad-troja",
+    "description": "En kort, grovstickad tröja i varm mullvadston. Vida ärmar och en bred ribbstickad nederkant ger en rundad form.",
+    "image": "/images/stickat.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-007",
+    "price": 990
   },
   {
-    name: "Beige Chinos",
-    slug: "beige-chinos",
-    description:
-      "Snygga beige chinos i bekväm passform. Perfekt för kontoret eller en avslappnad helg.",
-    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400",
-    brand: "Casual Line",
-    sku: "CHI004",
-    price: 599,
-  },
+    "name": "Vit t-shirt",
+    "slug": "vit-t-shirt",
+    "description": "En vit t-shirt med kort ärm och avslappnad passform. Den raka modellen faller ledigt över linningen på ett par jeans.",
+    "image": "/images/t-shirt.webp",
+    "brand": "Wearhaus",
+    "sku": "WH-01-008",
+    "price": 390
+  }
 ];
 
 // Check how many products already exist in the database

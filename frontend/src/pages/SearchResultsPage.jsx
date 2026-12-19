@@ -49,7 +49,7 @@ function SearchResults({ searchTerm }) {
         {loading ? (
           <p className="results-count">Laddar...</p>
         ) : (
-          <p className="results-count">Hittade {products.length} produkter</p>
+          <p className="results-count">{products.length} {products.length === 1 ? "produkt" : "produkter"}</p>
         )}
       </section>
 
