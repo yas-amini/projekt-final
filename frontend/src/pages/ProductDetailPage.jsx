@@ -1,60 +1,47 @@
 // ProductDetailPage.jsx - Displays full details for a single product
 
-import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import useApiData from '../useApiData';
 import { formatPrice } from '../formatPrice';
 import './ProductDetailPage.css'; // Dedicated CSS for this page
 
 function ProductDetailPage({ onAdd }) {
   const { slug } = useParams();
-  const [product, setProduct] = useState(null);
-  const [similarProducts, setSimilarProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // A new slug gets fresh state immediately, including after a failed request.
+  return <ProductDetails key={slug} slug={slug} onAdd={onAdd} />;
+}
 
-  useEffect(() => {
-    const fetchProductDetails = async () => {
-      try {
-        setLoading(true);
-        // Fetch main product details
-        const productResponse = await fetch(`http://localhost:4000/api/products/${slug}`);
-        if (!productResponse.ok) {
-          throw new Error(`HTTP error! status: ${productResponse.status}`);
-        }
-        const productData = await productResponse.json();
-        setProduct(productData);
-
-        // Fetch all products to get similar ones
-        const allProductsResponse = await fetch('http://localhost:4000/api/products');
-        if (!allProductsResponse.ok) {
-          throw new Error(`HTTP error! status: ${allProductsResponse.status}`);
-        }
-        const allProductsData = await allProductsResponse.json();
-        
-        // Filter out the current product and take the first 3
-        const filteredSimilar = allProductsData
-          .filter(p => p.slug !== slug)
-          .slice(0, 3);
-        setSimilarProducts(filteredSimilar);
-
-      } catch (e) {
-        setError("Kunde inte hämta produkten.");
-        console.error('Error fetching product details:', e);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProductDetails();
-  }, [slug]); // Re-fetch when slug changes
+function ProductDetails({ slug, onAdd }) {
+  const { data: product, loading, error, retry } = useApiData(
+    `http://localhost:4000/api/products/${encodeURIComponent(slug)}`,
+  );
+  const { data: allProducts } = useApiData('http://localhost:4000/api/products');
+  // Recommendations are optional: their failure must not hide the main product.
+  const similarProducts = Array.isArray(allProducts)
+    ? allProducts.filter(p => p.slug !== slug).slice(0, 3)
+    : [];
 
   if (loading) {
     return <main className="product-detail-page">Laddar produkt...</main>;
   }
 
+  if (error?.status === 404) {
+    return (
+      <main className="product-detail-page">
+        <h1>Produkt hittades inte.</h1>
+        <Link to="/#kollektionen">Tillbaka till kollektionen</Link>
+      </main>
+    );
+  }
+
   if (error) {
-    return <main className="product-detail-page">Fel: {error}</main>;
+    return (
+      <main className="product-detail-page">
+        <p role="alert">Kunde inte hämta produkten.</p>
+        <button type="button" onClick={retry}>Försök igen</button>
+      </main>
+    );
   }
 
   if (!product) {

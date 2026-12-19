@@ -7,6 +7,7 @@ I built Wearhaus during my frontend development studies to practice connecting a
 - Browse up to eight products on the homepage alongside a randomly selected banner.
 - Search by product name and open a product page to see its image, brand, description, price in SEK, and up to three other products.
 - List products and add new ones through the admin pages. The API checks required fields and positive whole-number prices and rejects duplicate SKUs or product URLs.
+- Add products to a persistent shopping cart, adjust quantities, and remove items. Checkout is not available in this demo.
 
 ## Technology
 
@@ -49,5 +50,11 @@ Open [http://localhost:3000](http://localhost:3000). On subsequent runs, skip bo
 
 ## Current limitations
 
-- Anyone with access to the API can add products. Keep the demo local.
+- Anyone with access to the API can add products. The server binds to localhost and CORS allows only the local development and preview origins. This is not authentication; add authentication before any public deployment.
 - The frontend uses a fixed API address of `http://localhost:4000`.
+
+## Checks
+
+- In `frontend`: `npm run lint`, `npm test`, and `npm run build`.
+- In `backend`: `npm test` (uses an in-memory database, not your demo database).
+- In either directory: `npm audit`.

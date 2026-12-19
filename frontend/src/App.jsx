@@ -4,7 +4,7 @@
 import { useEffect, useRef } from "react";
 import useCart from "./useCart";
 import CartDrawer from "./components/CartDrawer";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
 // Routes → Container for all route paths
 // Route → Maps URL path to a component
 // useLocation → Hook that gives current URL info
@@ -81,6 +81,13 @@ function App() {
               path="/admin/products/new"
               element={<AdminNewProductPage />}
             />
+            <Route path="*" element={
+              <main>
+                <h1>Sidan hittades inte</h1>
+                <p>Adressen finns inte eller har ändrats.</p>
+                <Link to="/">Till startsidan</Link>
+              </main>
+            } />
           </Routes>
       </div>
 

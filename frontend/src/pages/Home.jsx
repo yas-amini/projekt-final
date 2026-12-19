@@ -7,6 +7,7 @@ import { useState, useEffect, useRef } from "react";
 
 import ProductCard from "../components/ProductCard";
 import HeroSection from "../components/HeroSection";
+import useApiData from "../useApiData";
 import "./Home.css";
 
 function Home() {
@@ -15,7 +16,9 @@ function Home() {
   // - setProducts = function to update data
   // - [] = initial value (empty array)
   // -> Updates trigger re-render
-  const [products, setProducts] = useState([]);
+  const { data, loading, error, retry } = useApiData("http://localhost:4000/api/products");
+  const products = Array.isArray(data) ? data : [];
+  const failed = error || (!loading && !Array.isArray(data));
   const [heroReady, setHeroReady] = useState(false);
   const heading = useRef(null);
   const { hash } = useLocation();
@@ -27,17 +30,6 @@ function Home() {
     }
   }, [hash, heroReady, products.length]);
 
-  // useEffect Hook:
-  // - Runs after component renders
-  // - [] = runs once on page load
-  // - Good for fetching data
-  useEffect(() => {
-    fetch("http://localhost:4000/api/products")
-      .then((res) => res.json()) // convert response to data
-      .then((data) => setProducts(data)) // store data in state
-      .catch((err) => console.error(err));
-  }, []); // Empty array = run only once
-
   return (
     // JSX = UI returned to the screen
     <main className="home">
@@ -47,9 +39,17 @@ function Home() {
       <section className="products-section">
         <div className="collection-heading">
           <h2 id="kollektionen" tabIndex={-1} ref={heading}>Kollektionen</h2>
-          <span>{Math.min(products.length, 8)} plagg</span>
+          {!loading && !failed && <span>{Math.min(products.length, 8)} plagg</span>}
         </div>
 
+        {loading && <p role="status">Laddar produkter...</p>}
+        {failed && (
+          <div>
+            <p role="alert">Kunde inte hämta produkterna.</p>
+            <button type="button" onClick={retry}>Försök igen</button>
+          </div>
+        )}
+        {!loading && !failed && !products.length && <p>Inga produkter hittades.</p>}
         <div className="products-grid">
           {/* 
             slice(0, 8) → show first 8 products

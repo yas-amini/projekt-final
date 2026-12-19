@@ -8,7 +8,12 @@ const app = express();
 const PORT = 4000; // Backend server port
 
 // Middleware
-app.use(cors()); // Enable cross-origin requests
+app.use(cors({
+  origin: [
+    "http://localhost:3000", "http://127.0.0.1:3000",
+    "http://localhost:4173", "http://127.0.0.1:4173",
+  ],
+}));
 app.use(express.json()); // Allow server to read JSON request bodies
 
 // Basic test route to verify server is running
@@ -63,11 +68,6 @@ app.get("/api/search", (req, res) => {
   res.json(products);
 });
 
-// Start the server
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
-
 // POST create a new product (typically used by admin form)
 app.post("/api/products", (req, res) => {
   const { name, description, image, brand, sku, price } = req.body ?? {};
@@ -86,9 +86,16 @@ app.post("/api/products", (req, res) => {
   const slug = name
     .trim()
     .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[åä]/g, "a")
-    .replace(/ö/g, "o");
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  if (!slug) {
+    return res.status(400).json({
+      error: "Namnet måste innehålla bokstäver som kan användas i en produktadress eller siffror.",
+    });
+  }
 
   try {
     const result = db
@@ -114,3 +121,12 @@ app.post("/api/products", (req, res) => {
     res.status(500).json({ error: "Kunde inte spara produkten." });
   }
 });
+
+// Keep this educational demo on the local machine. CORS is not authentication.
+if (require.main === module) {
+  app.listen(PORT, "localhost", () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

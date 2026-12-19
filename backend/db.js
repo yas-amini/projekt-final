@@ -6,7 +6,7 @@ const Database = require("better-sqlite3");
 const path = require("path");
 
 // Create or open the SQLite database file
-const db = new Database(path.join(__dirname, "freaky_fashion.db"));
+const db = new Database(process.env.DB_PATH || path.join(__dirname, "freaky_fashion.db"));
 
 // Create the products table if it doesn't exist
 db.exec(`
