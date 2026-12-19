@@ -71,15 +71,8 @@ function ProductDetailPage() {
         <div className="product-info-panel">
           <h1>{product.name}</h1>
           <p className="product-brand">Märke: {product.brand}</p>
-          {/* Placeholder for breadcrumbs/categories */}
-          <div className="product-categories">
-            {/* Example: <Link to="/nyheter">Nyheter</Link> / <Link to="/rea">Rea</Link> */}
-            {/* These can be dynamic based on product data if available */}
-          </div>
-          
           <p className="product-description">{product.description}</p>
           <div className="product-price">{product.price} SEK</div>
-          <button className="add-to-cart-button">Lägg i varukorg</button>
         </div>
       </section>
 

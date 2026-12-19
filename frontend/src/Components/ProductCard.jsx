@@ -8,7 +8,6 @@ function ProductCard({ product }) {
     <Link to={`/products/${product.slug}`} className="product-card">
       <div className="product-image">
         <img src={product.image} alt={product.name} />
-        <button className="favorite-btn">♡</button>
       </div>
       
       <div className="product-info">
