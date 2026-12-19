@@ -1,7 +1,9 @@
 // App.jsx - Root component of the app
 // Controls layout + routing + page structure
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import useCart from "./useCart";
+import CartDrawer from "./components/CartDrawer";
 import { Routes, Route, useLocation } from "react-router-dom";
 // Routes → Container for all route paths
 // Route → Maps URL path to a component
@@ -19,6 +21,17 @@ import "./App.css";
 function App() {
   // Hook → Gets current URL
   const location = useLocation();
+  const cart = useCart();
+  const drawer = useRef(null);
+
+  function openCart() {
+    drawer.current.showModal();
+  }
+
+  function addToCart(product) {
+    cart.add(product);
+    openCart();
+  }
 
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0);
@@ -40,7 +53,8 @@ function App() {
   return (
     <div className="app">
       {/* Show header ONLY if NOT admin page */}
-      {!isAdminPage && <Header />}
+      {!isAdminPage && <Header count={cart.count} onOpenCart={openCart} />}
+      {!isAdminPage && <CartDrawer ref={drawer} cart={cart} key={location.key} />}
 
       {/* Main content container */}
       <div className="content-area">
@@ -55,7 +69,7 @@ function App() {
             {/* Product detail page
                 :slug = dynamic URL parameter
             */}
-            <Route path="/products/:slug" element={<ProductDetailPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage onAdd={addToCart} />} />
 
             {/* Search page */}
             <Route path="/search" element={<SearchResultsPage />} />

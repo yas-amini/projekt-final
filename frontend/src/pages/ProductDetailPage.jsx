@@ -6,7 +6,7 @@ import ProductCard from '../components/ProductCard';
 import { formatPrice } from '../formatPrice';
 import './ProductDetailPage.css'; // Dedicated CSS for this page
 
-function ProductDetailPage() {
+function ProductDetailPage({ onAdd }) {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [similarProducts, setSimilarProducts] = useState([]);
@@ -78,6 +78,10 @@ function ProductDetailPage() {
         <div className="product-info-panel">
           <h1>{product.name}</h1>
           <p className="product-price">{formatPrice(product.price)}</p>
+          <button type="button" className="add-to-bag" aria-haspopup="dialog"
+            onClick={() => onAdd(product)}>
+            Lägg i varukorg
+          </button>
           <p className="product-description">{product.description}</p>
           <dl className="product-attributes">
             {product.brand && <><dt>Märke</dt><dd>{product.brand}</dd></>}

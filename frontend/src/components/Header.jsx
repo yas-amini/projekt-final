@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "./Header.css";
 
-function Header() {
+function Header({ count, onOpenCart }) {
   const [searchInput, setSearchInput] = useState("");
   const navigate = useNavigate();
 
@@ -31,6 +31,15 @@ function Header() {
             onKeyDown={handleSearch}
           />
         </div>
+        <button type="button" className="bag-button" onClick={onOpenCart}
+          aria-haspopup="dialog" aria-label={`Varukorg, ${count} ${count === 1 ? 'vara' : 'varor'}`}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4.5 7.5h15l1 14h-17z" />
+            <path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4" />
+          </svg>
+          <span>{count}</span>
+        </button>
       </div>
     </header>
   );

@@ -26,7 +26,7 @@
   flex: 1;
 }
 
-.app :is(a, .header-search input, #kollektionen):focus-visible {
+.app :is(a, button, .header-search input, #kollektionen):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }

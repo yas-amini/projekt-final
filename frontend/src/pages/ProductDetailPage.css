@@ -50,6 +50,22 @@
   line-height: 1.7;
 }
 
+.product-info-panel .add-to-bag {
+  margin-top: 1.5rem;
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 0;
+  background: #10100f;
+  color: #fcfbf8;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+
+.product-info-panel .add-to-bag:hover {
+  background: #383832;
+}
+
 .product-info-panel .product-price {
   font-size: 1.125rem;
   margin: 0.875rem 0 0;
