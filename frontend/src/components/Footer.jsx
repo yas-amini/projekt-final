@@ -5,7 +5,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer-bottom">
-        <p>©Wearhaus</p>
+        <p>© Wearhaus</p>
       </div>
     </footer>
   );

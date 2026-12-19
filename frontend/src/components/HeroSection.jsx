@@ -87,7 +87,7 @@ function HeroSection() {
 
         {/* Text/CTA from selected hero item */}
         <div className="hero-text-container">
-          <p>{selectedItem.cta_text}</p>
+          <h1>{selectedItem.cta_text}</h1>
         </div>
       </div>
     </section>

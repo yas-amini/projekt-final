@@ -1,87 +1,38 @@
-/* App.css / Global Styles - Resets and general layout 
-
-/* ------------------------ */
-/* Box-sizing Reset         */
-/* ------------------------ */
-/* Ensure consistent padding and border behavior across all elements */
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* ------------------------ */
-/* Root Container           */
-/* ------------------------ */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  max-width: 1500px;
+  margin: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
-/* ------------------------ */
-/* Logo Styling             */
-/* ------------------------ */
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.app {
+  --ink: #24241f;
+  --muted: #65655e;
+  --line: #dfded7;
+  --stone: #eeece6;
+  --space: clamp(3rem, 6vw, 6rem);
+  --display: Georgia, "Times New Roman", serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-/* ------------------------ */
-/* Logo Spin Animation       */
-/* ------------------------ */
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-/* ------------------------ */
-/* Card Component           */
-/* ------------------------ */
-.card {
-  padding: 2em;
-}
-
-/* ------------------------ */
-/* Documentation Link       */
-/* ------------------------ */
-.read-the-docs {
-  color: #888;
-}
-
-/* ------------------------ */
-/* App Layout Styles        */
-/* ------------------------ */
 .content-area {
+  flex: 1;
+}
+
+.app a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.app:not(:has(> .header)) {
   max-width: 1200px;
-  margin: 0 auto; /* Center content area */
-  padding: 1rem;
+  margin: auto;
+  padding-block: 2rem;
 }
-
-main {
-  text-align: left;
-  width: 100%; /* Main content fills full width */
-}
-
-/* No media queries required as content-area and main are full-width by default */

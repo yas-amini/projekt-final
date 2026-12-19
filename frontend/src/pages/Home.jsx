@@ -35,7 +35,7 @@ function Home() {
       <HeroSection />
 
       <section className="products-section">
-        <h2>Populära Produkter</h2>
+        <h2>Populära produkter</h2>
 
         <div className="products-grid">
           {/* 

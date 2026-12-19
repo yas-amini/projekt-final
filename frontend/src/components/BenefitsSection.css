@@ -1,64 +1,25 @@
-/* ------------------------ */
-/* Benefits Section Styling */
-/* ------------------------ */
-
-/* Container for all benefits */
 .benefits-section {
-  display: flex;
-  flex-direction: column; /* Mobile: stacked vertically */
-  gap: 1.5rem; /* Space between benefit items */
-  padding: 2rem 0; /* Top & bottom padding */
-  border-top: 1px solid #eee;
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 0.75rem;
+  margin-top: var(--space);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
-/* Single benefit item (icon + text) */
-.benefit-item {
-  display: flex;
-  align-items: center; /* Align icon and text horizontally */
-  text-align: left; /* Text aligns left */
-}
-
-/* Icon inside benefit item */
 .benefit-item span {
-  font-size: 2rem; /* Icon size */
-  margin-right: 1rem; /* Space between icon and text */
+  display: none;
 }
 
-/* Text inside benefit item */
 .benefit-item p {
-  color: #000; /* Black text */
   margin: 0;
-  font-size: 1em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.015em;
 }
 
-/* ------------------------ */
-/* Tablet Layout (≥640px)  */
-/* ------------------------ */
-@media (min-width: 640px) {
+@media (min-width: 760px) {
   .benefits-section {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columns */
-    gap: 2rem; /* Adjust spacing */
-  }
-}
-
-/* ------------------------ */
-/* Desktop Layout (≥1024px) */
-/* ------------------------ */
-@media (min-width: 1024px) {
-  .benefits-section {
-    grid-template-columns: repeat(4, 1fr); /* 4 columns */
-    gap: 2.5rem; /* Adjust spacing */
-  }
-
-  .benefit-item {
-    flex-direction: column; /* Stack icon above text */
-    text-align: center; /* Center text */
-  }
-
-  .benefit-item span {
-    margin-right: 0; /* Remove horizontal spacing */
-    margin-bottom: 0.5rem; /* Add vertical spacing */
+    grid-template-columns: repeat(4, 1fr);
   }
 }

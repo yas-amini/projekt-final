@@ -24,6 +24,7 @@ function Header() {
         <div className="header-search">
           <input
             type="text"
+            aria-label="Sök produkt"
             placeholder="Sök produkt"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
