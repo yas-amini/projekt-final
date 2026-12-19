@@ -1,13 +1,11 @@
-// App.jsx - Main application component. his is typically the root component of the entire React application. It defines the main layout, handles routing (using react-router-dom to switch between different "pages"), and might include components that appear on most pages (like Header, Footer, etc.).
-// Brings in the components & defines the inside of the app
-// the app adapts the layout based on the current URL to show a “regular user view” or an “admin view.”
-
-// Imports routing tools from react-router-dom:
-// - Routes: container for all route definitions (maps URLs to components)
-// - Route: defines a single route (URL path → component to render)
-// - useLocation: hook to get current URL info, useful for reacting to navigation
+// App.jsx - Root component of the app
+// Controls layout + routing + page structure
 
 import { Routes, Route, useLocation } from "react-router-dom";
+// Routes → Container for all route paths
+// Route → Maps URL path to a component
+// useLocation → Hook that gives current URL info
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -18,27 +16,50 @@ import AdminProductListPage from "./pages/admin/AdminProductListPage";
 import AdminNewProductPage from "./pages/admin/AdminNewProductPage";
 import "./App.css";
 
-// Inside the App function, get the current location using useLocation(), and then check if the path starts with /admin to see if this is an admin page.
 function App() {
+  // Hook → Gets current URL
   const location = useLocation();
+
+  // Check if user is on an admin page
+  // Used to hide header/footer for admin layout
   const isAdminPage = location.pathname.startsWith("/admin");
 
-  //  return (...) = “What the user sees”
-  // {!isAdminPage && <Header />} = “If this is NOT an admin page, show the header.”
+  // ===============================
+  // 🔁 COMPONENT RENDER FLOW
+  // ===============================
+  // 1. App mounts
+  // 2. useLocation reads current URL
+  // 3. Layout decides what to show
+  // 4. Routes render matching page
+  // ===============================
+
   return (
     <div className="app">
+      {/* Show header ONLY if NOT admin page */}
       {!isAdminPage && <Header />}
-      {/* Create a container for the main content area. */}
+
+      {/* Main content container */}
       <div className="content-area">
-        {" "}
         <main>
-          {/* If the URL is /, show the Home page.*/}
+          {/* Routing system
+              - Matches URL
+              - Renders correct page component
+          */}
           <Routes>
+            {/* Home page */}
             <Route path="/" element={<Home />} />
+
+            {/* Product detail page
+                :slug = dynamic URL parameter
+            */}
             <Route path="/products/:slug" element={<ProductDetailPage />} />
-            <Route path="/search" element={<SearchResultsPage />} />{" "}
-            {/* Add SearchResultsPage route */}
+
+            {/* Search page */}
+            <Route path="/search" element={<SearchResultsPage />} />
+
+            {/* Admin pages */}
             <Route path="/admin/products" element={<AdminProductListPage />} />
+
             <Route
               path="/admin/products/new"
               element={<AdminNewProductPage />}
@@ -46,8 +67,9 @@ function App() {
           </Routes>
         </main>
       </div>
-      {!isAdminPage && <BenefitsSection />}{" "}
-      {/* If this is not an admin page , show footer */}
+
+      {/* Hide these for admin pages */}
+      {!isAdminPage && <BenefitsSection />}
       {!isAdminPage && <Footer />}
     </div>
   );
