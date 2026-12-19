@@ -1,120 +1,53 @@
-# Wearhaus - Online Clothing Store
+# Wearhaus
 
-This is a full-stack e-commerce web application called `Wearhaus`. It is designed to demonstrate a comprehensive understanding of modern web development principles. It features a robust backend API built with Node.js and a dynamic, interactive frontend powered by React. The application provides functionalities for displaying products, viewing product details, and includes an administrative section for managing products.
+I built Wearhaus during my frontend development studies to practice connecting a React interface to an Express API and a SQLite database. It's an educational clothing catalog with a Swedish interface, intended for local demos.
 
 ## Features
 
-- **Product Catalog:** Browse and view a list of available products.
-- **Product Detail Pages:** See detailed information for each product.
-- **Search Functionality:** (Implied by `SearchResultsPage.jsx`) Search for products.
-- **Administrative Panel:** (Implied by `AdminNewProductPage.jsx`, `AdminProductListPage.jsx`)
-  - List all products.
-  - Add new products.
-- **Responsive Design:** (Implied by CSS files) User-friendly interface across various devices.
+- Browse up to eight products on the homepage alongside a randomly selected banner.
+- Search by product name and open a product page to see its image, brand, description, price in SEK, and up to three other products.
+- List products and add new ones through the admin pages. The API checks required fields and positive whole-number prices and rejects duplicate SKUs or product URLs.
 
-## Technologies Used
-<<<<<<< HEAD
+## Technology
 
-### Frontend
+- **Frontend** — React 19, React Router 7, Vite 7 and plain CSS
+- **Backend** — Node.js, Express 5 and SQLite via `better-sqlite3`
 
-- **React:** A JavaScript library for building user interfaces.
-- **Vite:** A fast build tool that provides a lightning-fast development experience.
-- **CSS Modules / Plain CSS:** For styling components.
+## Run locally
 
-### Backend
+Use Node.js 22.12 or later in the 22.x series and npm. Open two terminals at the repository root and keep both servers running.
 
-- **Node.js:** A JavaScript runtime for building server-side applications.
-- **Express.js:** (Likely, given `server.js` and `db.js`) A fast, unopinionated, minimalist web framework for Node.js.
-- **Database:** (Placeholder, specific database unknown from structure, but `db.js` suggests one) Used for storing product information.
+**Terminal 1 — backend**
 
-## Getting Started
-
-Follow these instructions to set up and run the project on your local machine.
-
-### Prerequisites
-
-- Node.js (LTS version recommended)
-- npm (comes with Node.js) or Yarn
-
-### 1. Clone the repository
-
-```bash
-git clone <your-repository-url>
-cd projekt-final
-```
-
-### 2. Backend Setup
-
-Navigate to the `backend` directory, install dependencies, and start the server.
-
-```bash
+```sh
 cd backend
-npm install # or yarn install
-node server.js # or npm start if defined in package.json
+npm install
+npm run dev
 ```
 
-The backend server should start on `http://localhost:5000` (or another port if specified in `server.js`).
+The backend runs at [http://localhost:4000](http://localhost:4000). On startup it creates `backend/freaky_fashion.db` if needed and adds sample products and banner content only when the corresponding table is empty. Check the [products API](http://localhost:4000/api/products) to confirm it's running.
 
-### 3. Frontend Setup
+**Terminal 2 — frontend**
 
-Open a new terminal window, navigate to the `frontend` directory, install dependencies, and start the development server.
-
-```bash
-cd ../frontend
-npm install # or yarn install
-npm run dev # or yarn dev
+```sh
+cd frontend
+npm install
+npm run dev
 ```
 
-The frontend application should open in your browser, typically at `http://localhost:5173`.
+Open [http://localhost:3000](http://localhost:3000). On subsequent runs, skip both `npm install` steps unless dependencies have changed.
 
-## Project Structure
+## Application routes
 
-The project is divided into two main parts: `backend` and `frontend`.
+| Path | Page |
+| --- | --- |
+| `/` | Homepage |
+| `/search?q=jeans` | Search results for “jeans” |
+| `/products/:slug` | Product details, for example `/products/svart-tshirt` |
+| `/admin/products` | Admin product list |
+| `/admin/products/new` | New product form |
 
-```
-projekt-final/
-├───backend/                  # Node.js backend application
-│   ├───db.js                 # Database connection and models
-│   ├───server.js             # Main server file, API routes
-│   └───package.json          # Backend dependencies and scripts
-└───frontend/                 # React frontend application
-    ├───public/               # Static assets
-    ├───src/                  # Frontend source code
-    │   ├───assets/           # Images and other static assets
-    │   ├───components/       # Reusable UI components (e.g., Header, Footer, ProductCard)
-    │   │   ├───BenefitsSection.jsx
-    │   │   ├───Footer.jsx
-    │   │   ├───Header.jsx
-    │   │   ├───HeroSection.jsx
-    │   │   └───ProductCard.jsx
-    │   ├───pages/            # Top-level page components
-    │   │   ├───admin/        # Admin-specific pages
-    │   │   │   ├───AdminNewProductPage.jsx
-    │   │   │   └───AdminProductListPage.jsx
-    │   │   ├───Home.jsx
-    │   │   ├───ProductDetailPage.jsx
-    │   │   └───SearchResultsPage.jsx
-    │   ├───App.jsx           # Main application component, often handles routing
-    │   ├───main.jsx          # Entry point for the React application
-    │   └───index.css         # Global styles
-    ├───index.html            # Main HTML file for the frontend
-    └───package.json          # Frontend dependencies and scripts
-```
+## Current limitations
 
-## Usage
-
-Once both the backend and frontend servers are running:
-
-1.  Open your browser to `http://localhost:5173` (or wherever your frontend is served).
-2.  Navigate through the application to view products, search, etc.
-3.  Access administrative features by navigating to the appropriate routes (e.g., `/admin/products` if implemented).
-
-## Contributing
-
-(Optional section for future development)
-If you wish to contribute, please fork the repository and submit a pull request.
-
-## License
-
-(Optional section)
-This project is licensed under the MIT License - see the LICENSE.md file for details.
+- Anyone with access to the API can add products. Keep the demo local.
+- The frontend uses a fixed API address of `http://localhost:4000`.
