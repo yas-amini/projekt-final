@@ -70,10 +70,21 @@ app.listen(PORT, () => {
 
 // POST create a new product (typically used by admin form)
 app.post("/api/products", (req, res) => {
-  const { name, description, image, brand, sku, price } = req.body;
+  const { name, description, image, brand, sku, price } = req.body ?? {};
+
+  for (const [field, value] of Object.entries({ name, description, image, brand, sku })) {
+    if (typeof value !== "string" || !value.trim()) {
+      return res.status(400).json({ error: `${field} must be a non-empty string.` });
+    }
+  }
+
+  if (!Number.isSafeInteger(price) || price <= 0) {
+    return res.status(400).json({ error: "Price must be a positive whole number." });
+  }
 
   // Generate URL-friendly slug from product name
   const slug = name
+    .trim()
     .toLowerCase()
     .replace(/\s+/g, "-")
     .replace(/[åä]/g, "a")
@@ -87,13 +98,19 @@ app.post("/api/products", (req, res) => {
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `,
       )
-      .run(name, slug, description, image, brand, sku, price);
+      .run(name.trim(), slug, description, image, brand, sku.trim(), price);
 
     res.status(201).json({
       id: result.lastInsertRowid,
       message: "Product created!",
     });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+      const field = error.message.includes("products.sku") ? "SKU" : "product URL";
+      return res.status(409).json({ error: `A product with this ${field} already exists.` });
+    }
+
+    console.error("Could not create product:", error);
+    res.status(500).json({ error: "Could not create product." });
   }
 });
