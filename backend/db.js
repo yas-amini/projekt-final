@@ -1,4 +1,4 @@
-// db.js - Sets up the database, creates the products table, and seeds sample product data
+// db.js - Initializes products and hero items
 
 // SQLite database library
 const Database = require("better-sqlite3");
@@ -20,6 +20,19 @@ db.exec(`
     sku TEXT UNIQUE,
     price INTEGER NOT NULL
   )
+`);
+
+// Seed the hero independently of the product count.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS hero_items (
+    id INTEGER PRIMARY KEY,
+    image_url TEXT NOT NULL,
+    cta_text TEXT NOT NULL
+  );
+
+  INSERT INTO hero_items (image_url, cta_text)
+  SELECT 'https://iili.io/qBVg7Ia.jpg', 'Upptäck säsongens nyheter från Wearhaus'
+  WHERE NOT EXISTS (SELECT 1 FROM hero_items);
 `);
 
 // Sample products used to seed the database
